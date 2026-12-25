@@ -39,8 +39,8 @@
   知识系统（`knowledge/`）、记忆（`memory/`）、评测（`evaluation/`）、数据库（`db/`）
 - `frontend/`：React + Vite + TypeScript 交互页
 - `demo_repo/`、`demo_qdrant_repo/`：演示用小仓库（注册后可提问）
-- `docs/`：设计、约定、评测、联调与路线图（部分文档是迭代过程记录，与当前
-  实现不一致之处以代码和本 README 为准）
+- `docs/`：接口约定、沙箱、评测与联调等技术文档（均为特定开发阶段的记录，
+  与当前实现不一致之处以代码和本 README 为准）
 - `docker-compose.yml`：`postgres` 默认；`--profile qdrant` 启动 Qdrant；
   `--profile queue` 启动 RabbitMQ / Redis；`--profile app` 启动
   backend / 索引 worker / beat / frontend
@@ -176,12 +176,13 @@ python -m backend.evaluation.run --agent --workers 3   # Agent 端到端（真�
 
 ## 文档索引
 
-- [设计文档](docs/CodeForge_Design.md)（历史设计稿，部分能力仍在路线图中）
-- [路线图与待做优先级](docs/Roadmap.md)
-- [BUILD 成熟度：从本地脚本到模块级任务](docs/BUILD_MATURITY.md)
+- [入口与接口约定](docs/Conventions.md)
+- [会话层测试规格](docs/Conversation_Test_Spec.md)
 - [Docker 与执行沙箱：链路、依赖与边界](docs/DOCKER_AND_SANDBOX.md)
 - [评测报告](docs/EVAL_REPORT.md)
 - [企业化评测](docs/EVAL_ENTERPRISE.md)
+- [合成评测集方法](docs/EVAL_SYNTHETIC.md)
+- [合成评测结果](docs/EVAL_SYNTHETIC_RESULTS.md)
 - [RabbitMQ/Celery 真实容器联调清单](docs/BROKER_INTEGRATION.md)
 
 ## 已知边界

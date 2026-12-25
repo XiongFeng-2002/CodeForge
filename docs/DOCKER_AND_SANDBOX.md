@@ -1,12 +1,11 @@
 # Docker 与执行沙箱：链路、依赖与边界
 
-> 用途：面试深挖（"你们的隔离验证具体是怎么跑起来的"）+ 后续扩展的现状基线。
-> 更新：2026-09-14。本文只描述**当前实现**，扩展计划见
-> [BUILD_MATURITY.md](BUILD_MATURITY.md) 的 BM-3 / BM-4。
+> 本文说明执行沙箱的链路、依赖与隔离边界，是基于当前实现的现状基线。
+> 更新：2026-09-14；与代码不一致时以代码为准。
 
 ## 0. 先分清两条 Docker 链路
 
-被问"你们怎么用 Docker"时，第一件事是把两层分开——混在一起答，后面必崩。
+理解"怎么用 Docker"时，先把两层分开：
 
 | | A 层：平台编排 | B 层：执行沙箱 |
 |---|---|---|
@@ -16,7 +15,7 @@
 | 生命周期 | 常驻服务（按 profile 启停） | 一次性容器，跑完即销毁 |
 | 谁触发 | 开发者 / 部署脚本 | Verify 节点的工具调用 |
 
-面试官问"隔离验证"，问的是 B 层。A 层只是它的运行环境。
+讨论"隔离验证"时，关注的是 B 层；A 层只是它的运行环境。
 
 ## 1. B 层链路：谁触发、怎么触发
 
@@ -173,9 +172,9 @@ WORKDIR /workspace
    我们刻意没走；
 4. **依赖预热镜像**：把项目依赖在构建期装进镜像（tag 带依赖哈希），运行期零安装。
 
-我们的升级路径：依赖装配（BM-3）→ 服务容器与 fixture（BM-4），见
-[BUILD_MATURITY.md](BUILD_MATURITY.md)。真正要放开网络时，正确做法是**只允许同一
-network 内通信、不给出网出口**，而不是简单把 `network_disabled` 关掉。
+后续可扩展方向：依赖装配 → 服务容器与 fixture。真正要放开网络时，正确做法是
+**只允许同一 network 内通信、不给出网出口**，而不是简单把 `network_disabled`
+关掉。
 
 ## 7. 本地怎么验证这条链路
 
@@ -193,7 +192,7 @@ docker build -t codeforge-sandbox:latest infra/sandbox
 `verify_smoke` 事件里带 `sandbox` 字段（`sandbox_backend()` 按类名判定
 docker / local），这是判断"这次验证到底跑在哪儿"的直接证据。
 
-## 8. 面试问答速查
+## 8. 常见问题速查
 
 | 追问 | 一句话答案 |
 |---|---|
@@ -210,7 +209,6 @@ docker / local），这是判断"这次验证到底跑在哪儿"的直接证据�
 
 ## 9. 相关文档
 
-- 产品/交互设计：[CodeForge_Design.md](CodeForge_Design.md)
-- 验证哲学与信号分层：[Interview_QA.md](Interview_QA.md)（Q7 / Q28）
-- 模块级任务与验证分层扩展：[BUILD_MATURITY.md](BUILD_MATURITY.md)
 - 队列与死信：[BROKER_INTEGRATION.md](BROKER_INTEGRATION.md)
+- 入口与接口约定：[Conventions.md](Conventions.md)
+- 评测报告：[EVAL_REPORT.md](EVAL_REPORT.md)
