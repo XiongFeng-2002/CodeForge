@@ -1,0 +1,151 @@
+# CodeForge 基础设施编排（按开发进度逐步启用）
+#
+# 默认服务（postgres）常启；profile 服务不占后台资源，需要时按需启动：
+#   docker compose --profile qdrant up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: codeforge-postgres
+    environment:
+      POSTGRES_USER: codeforge
+      POSTGRES_PASSWORD: codeforge
+      POSTGRES_DB: codeforge
+    ports:
+      - "5432:5432"
+    volumes:
+      - codeforge_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codeforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Qdrant：默认向量库（RAG_VECTOR_STORE=qdrant）；Chroma 仍作为可选的嵌入式适配器保留
+  qdrant:
+    image: qdrant/qdrant
+    container_name: codeforge-qdrant
+    profiles: ["qdrant"]
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  # P1：RabbitMQ（后台索引任务投递；profile 启动，避免本地默认常驻）
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: codeforge-rabbitmq
+    profiles: ["queue"]
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  # P1：Redis（evidence cache / 后续事件总线、限流）
+  redis:
+    image: redis:7-alpine
+    container_name: codeforge-redis
+    profiles: ["queue"]
+    ports:
+      - "6379:6379"
+
+  # 应用本体（app profile）：后端 / 索引 worker / beat / 前端
+  # 一键起全套：docker compose --profile qdrant --profile queue --profile app up -d --build
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: codeforge-backend
+    profiles: ["app"]
+    env_file: .env
+    environment:
+      API_HOST: "0.0.0.0"
+      DATABASE_URL: postgresql+psycopg://codeforge:codeforge@postgres:5432/codeforge
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      RAG_QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+      # 注意：此处的 local 表示"验证在 backend 容器内以子进程执行"——容器里没有
+      # docker daemon，套一层 DinD 需要挂 socket 或 privileged，代价大于收益。
+      # 因此本形态的隔离边界是 backend 容器本身，不是每次验证独立起容器；
+      # 要拿到"每任务独立容器"，需要独立执行器（见 docs/BUILD_MATURITY.md BM-4 的沙箱执行器方向）。
+      SANDBOX_MODE: "local"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+      redis:
+        condition: service_started
+    ports:
+      - "8000:8000"
+    volumes:
+      - codeforge_data:/app/data
+      - codeforge_knowledge:/app/.knowledge
+      - codeforge_workspaces:/app/.workspaces
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: codeforge-worker
+    profiles: ["app"]
+    command: ["celery", "-A", "backend.jobs.celery_app", "worker", "-l", "info", "-P", "solo"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://codeforge:codeforge@postgres:5432/codeforge
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+      RAG_QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      rabbitmq:
+        condition: service_started
+      redis:
+        condition: service_started
+    volumes:
+      - codeforge_data:/app/data
+      - codeforge_knowledge:/app/.knowledge
+      - codeforge_workspaces:/app/.workspaces
+
+  beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: codeforge-beat
+    profiles: ["app"]
+    command: ["celery", "-A", "backend.jobs.celery_app", "beat", "-l", "info", "-s", "/app/data/celerybeat-schedule"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://codeforge:codeforge@postgres:5432/codeforge
+      RABBITMQ_URL: amqp://guest:guest@rabbitmq:5672/
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_started
+    volumes:
+      - codeforge_data:/app/data
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: codeforge-frontend
+    profiles: ["app"]
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  codeforge_pgdata:
+  qdrant_data:
+  rabbitmq_data:
+  codeforge_data:
+  codeforge_knowledge:
+  codeforge_workspaces:

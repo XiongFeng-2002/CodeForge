@@ -1,0 +1,17 @@
+.venv
+__pycache__
+*.py[cod]
+*.egg-info
+.git
+.pytest_cache
+.pytest_tmp
+.ruff_cache
+.mypy_cache
+.env
+.knowledge
+.workspaces
+.eval_runs
+celerybeat-schedule*
+tests
+docs
+infra/sandbox

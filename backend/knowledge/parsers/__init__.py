@@ -1,0 +1,1 @@
+"""解析器：Python AST / Markdown / PDF / 多模态布局。"""

@@ -1,0 +1,35 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.mypy_cache/
+
+# 运行时数据
+.rag_index/
+.chroma/
+.hf_cache/
+.knowledge/
+*.sqlite3
+*.db
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+
+# 本机生成的调度与运行产物
+celerybeat-schedule*
+*.sqlite
+*.log
+
+# 前端
+node_modules/
+dist/
+
+# 沙箱工作区
+.workspaces/
+.eval_runs/
+.npm-cache/

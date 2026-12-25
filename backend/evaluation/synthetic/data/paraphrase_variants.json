@@ -1,0 +1,277 @@
+{
+  "mode": "full",
+  "generated_by_llm": true,
+  "variant_count": 3,
+  "records": [
+    {
+      "spec": "shop",
+      "gold": "syn_shop_apply_discount",
+      "function": "apply_discount",
+      "rel_path": "shop/pricing.py",
+      "tier": "L2",
+      "original": "按会员等级给商品价格打折，折扣率分别怎么定 的实现逻辑在哪个文件？",
+      "variants": [
+        "如何根据会员等级对商品价格进行折扣，折扣比例是如何确定的？实现这部分功能的代码位于哪个文件？",
+        "商品价格的折扣规则是依据会员等级来设定的，这些规则的具体实现是在哪个文件中？",
+        "会员等级与商品价格折扣之间的对应关系是如何设置的？相关逻辑代码存放在哪个文件？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "shop",
+      "gold": "syn_shop_apply_discount",
+      "function": "apply_discount",
+      "rel_path": "shop/pricing.py",
+      "tier": "L3",
+      "original": "老会员买东西想打个折，折扣按等级怎么算？，这类逻辑在仓库哪里？",
+      "variants": [
+        "老会员在购物时有折扣，折扣比例是根据会员等级来决定的，这种计算方式的代码应该放在哪里？",
+        "如何根据会员等级来给老会员提供相应的折扣，这样的实现逻辑应该在仓库的哪个位置？",
+        "老会员购物时享受折扣，折扣金额依据等级计算，这种逻辑应该在代码仓库的哪个文件中实现？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "shop",
+      "gold": "syn_shop_create_order",
+      "function": "create_order",
+      "rel_path": "shop/orders.py",
+      "tier": "L2",
+      "original": "根据商品清单生成一笔订单并把总价算出来 的实现逻辑在哪个文件？",
+      "variants": [
+        "在系统中，如何根据商品列表创建订单并计算总金额的代码位于哪个文件？",
+        "系统中处理商品清单生成订单并计算总价格的逻辑存放在哪个文件里？",
+        "订单生成和总价计算的功能是通过什么文件来实现的？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "shop",
+      "gold": "syn_shop_create_order",
+      "function": "create_order",
+      "rel_path": "shop/orders.py",
+      "tier": "L3",
+      "original": "把购物车里的东西变成一单，总价也顺便算出来，这类逻辑在仓库哪里？",
+      "variants": [
+        "如何将购物车中的商品合并成一个订单并计算总金额？这类处理流程在仓库的哪个位置？",
+        "购物车中的物品如何转化为订单，并同时计算出总价格？这类操作的实现位置在哪里？",
+        "怎样把购物车里的商品整合成订单，并计算出总金额？这类逻辑在仓库的哪个部分？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "shop",
+      "gold": "syn_shop_pay_order",
+      "function": "pay_order",
+      "rel_path": "shop/payments.py",
+      "tier": "L2",
+      "original": "对订单发起支付，同时要求金额必须大于零 的实现逻辑在哪个文件？",
+      "variants": [
+        "在系统中，处理订单支付并确保金额为正数的代码位于哪个文件？",
+        "系统中如何确保支付金额大于零，并执行订单支付操作，这部分逻辑存放在哪个文件？",
+        "订单支付功能需要满足金额大于零的条件，这个逻辑是在哪个文件中实现的？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "shop",
+      "gold": "syn_shop_pay_order",
+      "function": "pay_order",
+      "rel_path": "shop/payments.py",
+      "tier": "L3",
+      "original": "下单完要去付款，钱得是正的才让付，这类逻辑在仓库哪里？",
+      "variants": [
+        "在用户完成下单后，需要确保支付金额为正值才能进行支付操作，这部分逻辑是在仓库的哪个位置？",
+        "当用户下单之后，系统会检查支付金额是否为正数，以决定是否允许支付，这样的判断逻辑存放在仓库的哪个部分？",
+        "用户下单之后，系统要验证支付金额是否为正，才能执行支付流程，这个验证过程的代码在仓库的什么地方？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "resilience",
+      "gold": "syn_resilience_run_with_retry",
+      "function": "run_with_retry",
+      "rel_path": "resilience/retry.py",
+      "tier": "L2",
+      "original": "对容易失败的调用自动重试，每次失败后隔一会再试 的实现逻辑在哪个文件？",
+      "variants": [
+        "如何在系统中处理容易失败的调用，使其在失败后能够自动间隔重试？",
+        "当某个操作容易失败时，系统是如何设计让它在失败后自动延迟重试的？",
+        "系统中对于容易出错的调用，是如何实现失败后自动间隔重试的机制？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "resilience",
+      "gold": "syn_resilience_run_with_retry",
+      "function": "run_with_retry",
+      "rel_path": "resilience/retry.py",
+      "tier": "L3",
+      "original": "网络偶尔抖一下，希望自动重试几次再放弃，别一次失败就报错，这类逻辑在仓库哪里？",
+      "variants": [
+        "当网络出现短暂波动时，系统应能自动尝试连接几次，若仍失败再提示错误，这种处理机制在仓库的哪个位置？",
+        "遇到网络不稳定的情况，想要让系统自动重复尝试几次，而不是立即报错，这样的功能实现应该在哪里查找？",
+        "网络状态不稳定的时侯，希望系统能自动重试几次，而不是直接失败，这种逻辑应该在仓库的哪个部分实现？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "resilience",
+      "gold": "syn_resilience_circuit_allows",
+      "function": "circuit_allows",
+      "rel_path": "resilience/circuit.py",
+      "tier": "L2",
+      "original": "连续失败次数多了就拦住请求不再放行 的实现逻辑在哪个文件？",
+      "variants": [
+        "当连续失败次数达到一定数量后，系统如何阻止后续请求的执行？",
+        "系统在什么位置处理了连续失败次数过多时的请求拦截逻辑？",
+        "当用户连续失败多次后，系统是如何停止处理后续请求的？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "resilience",
+      "gold": "syn_resilience_circuit_allows",
+      "function": "circuit_allows",
+      "rel_path": "resilience/circuit.py",
+      "tier": "L3",
+      "original": "下游老是失败，先挡一下请求，别把后面全拖垮，这类逻辑在仓库哪里？",
+      "variants": [
+        "当下游出现频繁失败时，需要先拦截请求以防止后续流程受到影响，这种处理方式在仓库中具体位于何处？",
+        "为了防止下游失败导致整体流程瘫痪，应该在请求到达下游前进行拦截，这种机制在仓库中是通过哪个部分实现的？",
+        "当下游系统不稳定时，需要在请求传递前做一定的阻断处理，避免影响后续操作，这种逻辑在仓库中具体存在哪个位置？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "resilience",
+      "gold": "syn_resilience_compute_backoff",
+      "function": "compute_backoff",
+      "rel_path": "resilience/backoff.py",
+      "tier": "L2",
+      "original": "重试的等待间隔怎样随尝试次数增长且不无限拉长 的实现逻辑在哪个文件？",
+      "variants": [
+        "如何让重试的等待时间随着尝试次数增加而逐渐变长，但不会无限增长？实现这部分逻辑的文件在哪里？",
+        "在重试机制中，等待间隔如何根据尝试次数动态调整，避免无限延长？相关代码位于哪个文件？",
+        "重试时的等待时间是如何根据尝试次数递增的，同时又不会无限拉长？这个逻辑是在哪个文件中实现的？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "resilience",
+      "gold": "syn_resilience_compute_backoff",
+      "function": "compute_backoff",
+      "rel_path": "resilience/backoff.py",
+      "tier": "L3",
+      "original": "重试间隔要越等越久，但又不能无限拉长，这类逻辑在仓库哪里？",
+      "variants": [
+        "这个功能是让重试的时间间隔逐渐增加，但又不会无限增长，这样的实现应该在哪个文件？",
+        "系统中需要设置重试间隔逐渐变长，但要有限制，这种设计应该存放在哪个文件里？",
+        "重试机制要求间隔时间逐步延长，但不能无限制地增加，这种逻辑应该在仓库的哪个位置？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "observability",
+      "gold": "syn_observability_increment_counter",
+      "function": "increment_counter",
+      "rel_path": "observability/metrics.py",
+      "tier": "L2",
+      "original": "给某个事件计数，每发生一次就加一 的实现逻辑在哪个文件？",
+      "variants": [
+        "这个事件每次触发时都会增加计数，相关逻辑是在哪个文件中实现的？",
+        "当这个事件发生时，计数器会自动递增，这样的处理流程位于哪个文件？",
+        "每次这个事件出现，计数都会被更新，对应的实现代码存放在哪个文件里？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "observability",
+      "gold": "syn_observability_increment_counter",
+      "function": "increment_counter",
+      "rel_path": "observability/metrics.py",
+      "tier": "L3",
+      "original": "想统计某个事件一共发生了多少次，每次来就加一，这类逻辑在仓库哪里？",
+      "variants": [
+        "如何找到处理事件计数的代码部分？",
+        "事件发生次数的记录是在仓库的哪个位置实现的？",
+        "哪里实现了对事件发生次数的累计统计？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "observability",
+      "gold": "syn_observability_evaluate_alert",
+      "function": "evaluate_alert",
+      "rel_path": "observability/alerts.py",
+      "tier": "L2",
+      "original": "数值超过阈值时输出不同级别的告警 的实现逻辑在哪个文件？",
+      "variants": [
+        "当数值超出设定的界限时，如何处理不同等级的警报？",
+        "数值达到某个临界点时，系统是如何触发不同级别的警告的？",
+        "当数值超过阈值时，系统会怎样显示不同级别的警报？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "observability",
+      "gold": "syn_observability_evaluate_alert",
+      "function": "evaluate_alert",
+      "rel_path": "observability/alerts.py",
+      "tier": "L3",
+      "original": "超过一定数值要提醒，超得更狠就得升级成严重告警，这类逻辑在仓库哪里？",
+      "variants": [
+        "当数值超过设定阈值时需要发出提醒，如果超出更多则要转为严重告警，这样的处理流程是在仓库的哪个位置实现的？",
+        "数值超过某个界限时触发提醒，超出更多则升级为严重告警，这种判断机制在仓库中具体位于哪个文件？",
+        "当数值突破特定范围时，系统会先发出提醒，若继续超出则转为严重告警，这种逻辑在仓库中是通过哪个文件来实现的？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "observability",
+      "gold": "syn_observability_format_log",
+      "function": "format_log",
+      "rel_path": "observability/logs.py",
+      "tier": "L2",
+      "original": "把日志整理成带级别和关键字段的 JSON 格式 的实现逻辑在哪个文件？",
+      "variants": [
+        "如何找到将日志转换为包含级别和关键字段的 JSON 格式的代码位置？",
+        "哪一部分代码负责把日志信息格式化为带有级别和重要字段的 JSON 数据？",
+        "怎样确定日志被处理成带级别和关键字段的 JSON 格式的具体实现位置？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    },
+    {
+      "spec": "observability",
+      "gold": "syn_observability_format_log",
+      "function": "format_log",
+      "rel_path": "observability/logs.py",
+      "tier": "L3",
+      "original": "日志想带上关键字结构化输出，方便后面统一检索，这类逻辑在仓库哪里？",
+      "variants": [
+        "如何在仓库中找到处理日志结构化输出的代码部分？",
+        "日志需要包含关键字以实现结构化输出，这部分功能代码存放在哪里？",
+        "想要让日志具备关键字以便后续统一检索，相关实现应该在仓库的哪个位置？"
+      ],
+      "generated": 3,
+      "dropped": 0
+    }
+  ]
+}
